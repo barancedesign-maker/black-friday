@@ -55,6 +55,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px; }
 .hero h1 { font-size: 40px; line-height: 1.15; margin: 8px 0 10px; font-weight: 900; }
 .hero .hl { background: var(--yellow); color: #111; padding: 0 8px; border-radius: 4px; }
 .hero-sub { color: var(--muted); max-width: 68ch; margin: 0 0 8px; }
+.hero-stats { color: var(--ink); font-weight: 700; font-size: 14px; margin: 0 0 4px; }
 
 .controls {
   display: flex;
@@ -89,7 +90,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px; }
   display: flex;
   flex-direction: column;
   gap: 8px;
+  transition: transform .12s ease, border-color .12s ease;
 }
+.card:hover { transform: translateY(-3px); border-color: var(--red); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .card-top { display: flex; justify-content: space-between; align-items: center; }
 .store { font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 

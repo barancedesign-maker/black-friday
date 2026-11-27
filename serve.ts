@@ -26,7 +26,7 @@ const TYPES: Record<string, string> = {
   '.ico': 'image/x-icon',
 };
 
-createServer((request, response) => {
+const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
   let pathname: string;
   try {
@@ -55,7 +55,21 @@ createServer((request, response) => {
     'content-length': size,
     'cache-control': 'no-store',
   });
+  if (request.method === 'HEAD') {
+    response.end();
+    return;
+  }
   createReadStream(file).pipe(response);
-}).listen(port, '127.0.0.1', () => {
+});
+
+server.on('error', (err: NodeJS.ErrnoException) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`port ${port} is already in use — try \`node serve.ts --port ${port + 1}\``);
+    process.exit(1);
+  }
+  throw err;
+});
+
+server.listen(port, '127.0.0.1', () => {
   console.log(`deal finder is on http://localhost:${port}`);
 });

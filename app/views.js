@@ -1,6 +1,12 @@
 // Rendering helpers for the deal finder: pure functions from data to HTML
 // strings, so main.js only has to wire up state and events.
-import { CHECKED_LABEL } from './data.js';
+import { CHECKED_LABEL, DEALS } from './data.js';
+
+// Deal names and sources are our own data, but the search box echoes the
+// reader's typing back into an attribute — escape it like anything untrusted.
+export function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+}
 
 export function money(n) {
   return Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`;
@@ -56,16 +62,19 @@ export function listView(deals, stores, categories, state) {
   const cards = deals.length
     ? deals.map(dealCard).join('')
     : `<p class="empty">No deals match those filters. Try widening the discount or clearing the search.</p>`;
+  const totalNew = DEALS.filter((d) => d.verdict === 'new-low').length;
+  const totalStrong = DEALS.filter((d) => d.verdict === 'strong').length;
   return `
   <section class="hero">
     <h1>Black Friday deals that are <span class="hl">actually deals</span>.</h1>
     <p class="hero-sub">${deals.length} of the checked deals match. Every price below was verified against
     published Black Friday 2026 coverage on ${CHECKED_LABEL}, with the usual price next to it —
     and an honest verdict, including when a “sale” is nothing special.</p>
+    <p class="hero-stats">${DEALS.length} deals checked · ${totalNew} new lows · ${totalStrong} strong deals · ${DEALS.length - totalNew - totalStrong} fair prices we would not rush for</p>
   </section>
   <section class="controls">
     <label class="ctl ctl-search">Search
-      <input id="f-q" type="search" placeholder="Try “Sony”, “OLED”, “LEGO”…" value="${state.q}">
+      <input id="f-q" type="search" placeholder="Try “Sony”, “OLED”, “LEGO”…" value="${esc(state.q)}">
     </label>
     <label class="ctl">Store
       <select id="f-store">${storeOpts}</select>

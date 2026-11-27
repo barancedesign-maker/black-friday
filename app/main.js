@@ -72,4 +72,20 @@ function route() {
 }
 
 window.addEventListener('hashchange', route);
+
+// Keyboard shortcut: "/" jumps to the search box from anywhere on the list,
+// Escape clears the search again.
+document.addEventListener('keydown', (e) => {
+  const box = document.getElementById('f-q');
+  if (!box) return;
+  if (e.key === '/' && document.activeElement !== box) {
+    e.preventDefault();
+    box.focus();
+  } else if (e.key === 'Escape' && document.activeElement === box) {
+    state.q = '';
+    box.value = '';
+    rerenderKeepFocus();
+  }
+});
+
 route();
