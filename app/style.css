@@ -1,0 +1,161 @@
+/* Black Friday Deal Finder — a loud sale-poster look on a dark ground:
+   near-black background, paper-white text, one hot red for prices and a
+   yellow highlighter for the honest-verdict touches. System fonts only,
+   nothing loads over the network. */
+:root {
+  --bg: #0c0c10;
+  --panel: #17171f;
+  --panel-2: #1f1f2a;
+  --ink: #f5f2ea;
+  --muted: #a7a3b5;
+  --red: #ff3b30;
+  --yellow: #ffd60a;
+  --green: #2fbf71;
+  --line: #2c2c3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--yellow); }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 3px solid var(--red);
+  background: var(--panel);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand-mark {
+  background: var(--red);
+  color: #fff;
+  font-weight: 900;
+  font-size: 22px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+.brand-text { font-size: 22px; font-weight: 800; }
+.brand-text em { color: var(--yellow); font-style: normal; }
+.header-note { margin: 0; color: var(--muted); font-size: 13px; text-align: right; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+
+.hero h1 { font-size: 40px; line-height: 1.15; margin: 8px 0 10px; font-weight: 900; }
+.hero .hl { background: var(--yellow); color: #111; padding: 0 8px; border-radius: 4px; }
+.hero-sub { color: var(--muted); max-width: 68ch; margin: 0 0 8px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 18px 0 22px;
+}
+.ctl { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ctl-search { flex: 1 1 220px; }
+.ctl input, .ctl select {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 9px 10px;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.store { font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.badge { font-size: 11px; font-weight: 900; letter-spacing: .06em; padding: 4px 8px; border-radius: 999px; }
+.v-new { background: var(--yellow); color: #111; }
+.v-strong { background: var(--green); color: #06270f; }
+.v-routine { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+
+.card-name { margin: 0; font-size: 19px; line-height: 1.25; }
+.card-name a { color: var(--ink); text-decoration: none; }
+.card-name a:hover { text-decoration: underline; }
+.card-cat { margin: 0; color: var(--muted); font-size: 13px; }
+
+.price-row { display: flex; align-items: baseline; gap: 10px; margin: 2px 0; }
+.price { font-size: 30px; font-weight: 900; color: var(--red); }
+.usual { color: var(--muted); text-decoration: line-through; font-size: 16px; }
+.off { background: var(--red); color: #fff; font-weight: 800; font-size: 13px; padding: 2px 7px; border-radius: 6px; }
+
+.card-note { margin: 0; color: var(--ink); font-size: 14px; flex: 1; }
+.card-actions { display: flex; gap: 8px; margin-top: 4px; }
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--panel-2);
+}
+.btn-store { background: var(--yellow); border-color: var(--yellow); color: #111; }
+.btn-big { font-size: 16px; padding: 13px 18px; }
+.checked { margin: 0; color: var(--muted); font-size: 12px; }
+.empty { color: var(--muted); grid-column: 1 / -1; }
+
+.crumb a { color: var(--muted); text-decoration: none; font-weight: 700; }
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 26px; }
+.detail-name { font-size: 34px; margin: 6px 0 4px; line-height: 1.15; }
+.detail-prices { display: flex; flex-wrap: wrap; gap: 26px; margin: 18px 0 10px; }
+.dp { display: flex; flex-direction: column; }
+.dp-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dp-sale { font-size: 42px; font-weight: 900; color: var(--red); line-height: 1.1; }
+.dp-usual { font-size: 24px; color: var(--muted); text-decoration: line-through; }
+.dp-save { font-size: 24px; font-weight: 800; color: var(--green); }
+.bar { height: 14px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fill { height: 100%; background: var(--red); }
+.bar-note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.detail-h { margin: 22px 0 6px; font-size: 20px; }
+.detail-note { margin: 0; max-width: 68ch; font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 26px; margin: 18px 0; }
+.facts div { display: flex; flex-direction: column; }
+.facts dt { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; }
+.more-h { margin: 4px 0 14px; }
+
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 18px 24px 30px; max-width: 1120px; margin: 0 auto; }
+
+@media (max-width: 640px) {
+  .site-header { flex-direction: column; align-items: flex-start; }
+  .header-note { text-align: left; }
+  main { padding: 16px; }
+  .hero h1 { font-size: 30px; }
+  .detail { padding: 16px; }
+  .detail-name { font-size: 26px; }
+  .dp-sale { font-size: 34px; }
+  .card-actions { flex-direction: column; }
+  .btn { text-align: center; }
+}
